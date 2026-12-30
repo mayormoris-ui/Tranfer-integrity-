@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables: ignore every .env file except the example
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Confidential assessment brief
+Open_Space_Transfer_Assessment*.pdf
