@@ -1,0 +1,152 @@
+:root {
+    --lime: #c9e53f;
+    --lime-soft: #e0f57a;
+    --night: #0a1503;
+    --raised: #17240d;
+    --line: #35452a;
+    --field-line: #7d8f70;
+    --text: #f5f9ee;
+    --muted: #b3c0a8;
+    --error: #ff9d92;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: #dbe8b0;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, dl, dd { margin: 0; }
+small { display: block; font-size: 0.85rem; }
+
+/* One phone-shaped screen: full size on a phone, a rounded panel on a computer. */
+.app {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 26rem);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--night);
+}
+
+@media (min-width: 30rem) {
+    body { padding: 2rem 0; }
+    .app { min-height: 46rem; border-radius: 2.25rem; }
+}
+
+footer { margin-top: auto; padding: 1rem; font-size: 0.8rem; text-align: center; color: var(--muted); }
+
+/* Lime panel at the top */
+.panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    color: var(--night);
+    background: var(--lime);
+    border-radius: 0 0 2rem 2rem;
+}
+
+.welcome { gap: 0.25rem; padding: 4rem 1.5rem 2rem; }
+.welcome h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.02em; }
+
+.account { display: flex; align-items: center; gap: 0.75rem; }
+.account p { margin-right: auto; line-height: 1.3; }
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-weight: 700;
+    color: var(--lime);
+    background: var(--night);
+    border-radius: 50%;
+}
+
+.balance-card { padding: 1.25rem; background: var(--lime-soft); border-radius: 1.5rem; }
+.balance { display: block; font-size: 2rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+
+/* The current step: sign in, form, confirmation or status */
+.step { display: grid; gap: 1.25rem; padding: 1.75rem 1.25rem; }
+.step h2 { font-size: 1.35rem; line-height: 1.3; }
+.step > p { color: var(--muted); }
+
+label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; font-weight: 600; }
+
+input, select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: inherit;
+    background: var(--raised);
+    border: 1px solid var(--field-line);
+    border-radius: 0.9rem;
+}
+
+::placeholder { color: #94a387; opacity: 1; }
+
+input.amount {
+    padding: 0.25rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    background: none;
+    border-width: 0 0 2px;
+    border-radius: 0;
+}
+
+input[aria-invalid="true"] { border-color: var(--error); }
+.field-error { margin-top: 0.4rem; font-size: 0.9rem; color: var(--error); }
+.step > .notice { color: #ffd479; }
+
+button {
+    padding: 0.85rem 1.25rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--night);
+    background: var(--lime-soft);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: 0.65; cursor: progress; }
+button.secondary { color: var(--text); background: none; border-color: var(--field-line); }
+button.dark { padding: 0.5rem 0.9rem; font-size: 0.85rem; color: var(--text); background: var(--night); }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.panel :focus-visible { outline-color: var(--night); }
+
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+
+.summary { padding: 0.35rem 1rem; background: var(--raised); border-radius: 1.25rem; }
+.summary div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; }
+.summary div + div { border-top: 1px solid var(--line); }
+.summary dt { color: var(--muted); }
+.summary dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.simulation { padding: 1rem; border: 1px dashed var(--field-line); border-radius: 1.25rem; }
+
+/* Each status has its own colour, icon and wording */
+.status > div:first-child { text-align: center; }
+.status h2 { color: var(--state); }
+.status p { color: var(--muted); }
+.status .icon {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    margin: 0 auto 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--night);
+    background: var(--state);
+    border-radius: 50%;
+}
+.processing { --state: #8fc7ff; }
+.pending { --state: #ffc65c; }
+.successful { --state: #6fe39a; }
+.failed { --state: #ff9d92; }

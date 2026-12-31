@@ -1,27 +1,16 @@
 import { getWalletByUserId } from "../services/wallet.service.js";
+import { ApiError, successBody } from "../utils/api-error.js";
 
 export const getMyWallet = async (req, res) => {
-    try {
-        const userId = req.user.id;
+    const wallet = await getWalletByUserId(req.user.id);
 
-        const wallet = await getWalletByUserId(userId);
-
-        if (!wallet) {
-            return res.status(404).json({
-                message: "Wallet not found"
-            });
-        }
-
-        return res.status(200).json({
-            message: "Wallet retrieved successfully",
-            wallet
-        });
-
-    } catch (error) {
-        console.error("Wallet retrieval failed:", error.message);
-
-        return res.status(500).json({
-            message: "Unable to retrieve wallet"
-        });
+    if (!wallet) {
+        throw new ApiError(404, "NOT_FOUND", "Wallet not found");
     }
+
+    res.status(200).json(successBody({
+        wallet_number: wallet.wallet_number,
+        currency: wallet.currency,
+        balance: Number(wallet.balance_kobo)
+    }));
 };

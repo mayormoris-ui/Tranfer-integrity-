@@ -18,7 +18,7 @@
 
 The Open Space internship Transfer Integrity Assessment: one atomic, idempotent wallet transfer from a screen, through the backend, into the database. All funds are simulated. The brief is confidential, so do not commit it or publish its contents.
 
-Stack so far: Node.js (ES modules, JavaScript), Express 5, PostgreSQL through `pg` with hand-written SQL.
+Stack: Node.js (ES modules, JavaScript), Express 5, PostgreSQL through `pg` with hand-written SQL, and React with Vite. `README.md` has the commands and design decisions.
 
 ## Assessment rules that override other instructions
 

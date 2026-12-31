@@ -1,31 +1,24 @@
 import jwt from "jsonwebtoken";
+import { ApiError } from "../utils/api-error.js";
 
 export const authenticate = (req, res, next) => {
+    const authHeader = req.get("Authorization");
+
+    if (!authHeader?.startsWith("Bearer ")) {
+        throw new ApiError(401, "UNAUTHENTICATED", "Authentication required");
+    }
+
     try {
-        const authHeader = req.headers.authorization;
-
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({
-                message: "Authentication required"
-            });
-        }
-
-        const token = authHeader.split(" ")[1];
-
         const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
+            authHeader.slice("Bearer ".length),
+            process.env.JWT_SECRET,
+            { algorithms: ["HS256"] }
         );
 
-        req.user = {
-            id: decoded.sub
-        };
-
-        next();
-
-    } catch (error) {
-        return res.status(401).json({
-            message: "Invalid or expired access token"
-        });
+        req.user = { id: decoded.sub };
+    } catch {
+        throw new ApiError(401, "UNAUTHENTICATED", "Invalid or expired access token");
     }
+
+    next();
 };
