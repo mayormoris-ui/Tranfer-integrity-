@@ -1,8 +1,17 @@
 # Transfer lifecycle
 
-_To be written by me, in my own words._
-
 ## Sequence diagram
+
+```mermaid
+sequenceDiagram
+    participant S as Screen
+    participant A as Sign-in check
+    participant T as Transfer endpoint
+    participant D as Database transaction
+    participant W as Tables
+
+    S->>A: write your first step here
+```
 
 ## Successful transfer, step by step
 

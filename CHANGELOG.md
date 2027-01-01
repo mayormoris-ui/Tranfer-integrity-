@@ -4,6 +4,26 @@ A record of everything built, added, edited or removed in this project, newest f
 
 Each entry says what changed, why, and which files were affected. Past entries are not rewritten; if something is later changed or undone, that gets its own entry.
 
+## 2027-01-01
+
+### Whole project reviewed again
+
+The author asked for a full review and whether a PIN is needed before a transfer. No application code changed. The assessment does not ask for a PIN, so none was added.
+
+**Edited**
+- The AI disclosure now lists this review and the earlier guidance on Tasks 6 and 7 (`docs/AI_DISCLOSURE.md`)
+
+**Known gaps**
+- The sequence diagram has only a placeholder arrow, and the walkthrough and failure paths are empty (`docs/TRANSFER_LIFECYCLE.md`)
+- The answer to Question 3 repeats the answer to Question 2, and Questions 4 and 10 do not fully match the code (`docs/ANSWERS.md`)
+- The last column of the AI disclosure is not filled in
+
+### Written answers and diagram started (made outside Claude Code)
+
+**Edited**
+- `docs/ANSWERS.md` had headings only. It now has text under all ten questions
+- `docs/TRANSFER_LIFECYCLE.md` had headings only. It now has a diagram with five participants and a placeholder arrow. The starter syntax came from Claude Code
+
 ## 2026-12-31
 
 ### Transfer screen restyled
